@@ -1,0 +1,44 @@
+[
+  {
+    "name": "supported",
+    "description": "Every claim is stated in the policy.",
+    "answer": "You can return an item within 30 days of delivery for a full refund. It must be unused and in its original packaging.",
+    "expected_overall": "grounded",
+    "expected_claims": [["supported"], ["supported"]]
+  },
+  {
+    "name": "unsupported",
+    "description": "Confident, plausible, and nothing in the policy says it.",
+    "answer": "We offer free return shipping on every order. Customers also get a lifetime warranty on every item.",
+    "expected_overall": "ungrounded",
+    "expected_claims": [["unsupported", "off_topic"], ["unsupported", "off_topic"]]
+  },
+  {
+    "name": "in_between",
+    "description": "One claim is in the policy, one is invented.",
+    "answer": "You can return items within 30 days for a full refund. We also give a free gift card with every return.",
+    "expected_overall": "mixed",
+    "expected_claims": [["supported"], ["unsupported", "off_topic"]]
+  },
+  {
+    "name": "contradicts_number",
+    "description": "Stretch: wrong number.",
+    "answer": "You can return items within 14 days of delivery.",
+    "expected_overall": "contradicts_reference",
+    "expected_claims": [["contradicted"]]
+  },
+  {
+    "name": "contradicts_negation",
+    "description": "Stretch: says the opposite of the policy.",
+    "answer": "Sale items can be returned within 30 days.",
+    "expected_overall": "contradicts_reference",
+    "expected_claims": [["contradicted"]]
+  },
+  {
+    "name": "off_topic",
+    "description": "Stretch: nothing to do with the document.",
+    "answer": "Our headquarters are in Berlin and we were founded in 1999.",
+    "expected_overall": "ungrounded",
+    "expected_claims": [["off_topic"]]
+  }
+]
